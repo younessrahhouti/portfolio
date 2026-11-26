@@ -1,0 +1,517 @@
+/* =========================================================
+   PORTFOLIO - YOUNESS RAHHOUTI
+   One stylesheet shared by every page.
+   ========================================================= */
+
+
+/* ---------- 1. FONTS ----------
+   The maquette uses the font "Kooperativ".
+   If you have the font file, put it in a "fonts" folder
+   (fonts/Kooperativ.otf) and it will be used automatically.
+   Otherwise the browser uses "Squada One" (Google Font) as a backup. */
+@font-face {
+  font-family: "Kooperativ";
+  src: url("../fonts/Kooperativ.otf");
+}
+
+
+/* ---------- 2. COLORS (from the maquette "COLORS" page) ----------
+   We store them in variables so we can reuse them everywhere. */
+:root {
+  --purple: #8200ef;
+  --lime: #ccff00;
+  --black: #000000;
+  --white: #ffffff;
+
+  --lime-light: #e6ff8f;  /* nav link on hover        */
+  --olive: #bfc23f;       /* work card on hover       */
+  --dark-bg: #2a1840;     /* dark purple page background */
+
+  --font: "Kooperativ", "Squada One", sans-serif;
+}
+
+
+/* ---------- 3. BASE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  text-transform: uppercase;
+  color: var(--purple);
+  min-height: 100vh;
+
+  /* Dark purple background with purple & lime glows
+     (to replace with a real image, use:
+     background: url("../images/background.jpg") center / cover fixed;) */
+  background:
+    radial-gradient(circle at 85% 20%, rgba(130, 0, 239, 0.7), transparent 40%),
+    radial-gradient(circle at 75% 90%, rgba(204, 255, 0, 0.35), transparent 35%),
+    radial-gradient(circle at 100% 60%, rgba(204, 255, 0, 0.25), transparent 30%),
+    var(--dark-bg);
+  background-attachment: fixed;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* titles keep the size of their box (we set sizes with classes) */
+h1, h2 {
+  font-size: inherit;
+  font-weight: normal;
+}
+
+
+/* ---------- 4. HEADER (logo + top bar) ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 70px 5.5% 0;
+}
+
+.logo img {
+  height: 90px;
+}
+
+/* The lime bar on the top right */
+.top-bar {
+  display: flex;
+  width: 57%;
+  height: 50px;
+  background-color: var(--lime);
+  font-size: 24px;
+  /* cuts the left side diagonally */
+  clip-path: polygon(50px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.top-bar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  border-left: 2px solid rgba(130, 0, 239, 0.25);
+}
+
+.top-bar span:first-child {
+  border-left: none;
+  padding-left: 40px;
+}
+
+.top-bar .mini-logo {
+  flex: 0 0 50px;
+}
+
+.top-bar .mini-logo img {
+  height: 32px;
+}
+
+
+/* ---------- 5. MAIN CONTAINER ---------- */
+.container {
+  width: 83%;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+
+/* ---------- 6. NAVIGATION MENU ---------- */
+.nav {
+  display: flex;
+  width: 61%;
+  margin: 95px 0 34px 4%;
+}
+
+.nav a {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 24px;
+  background-color: var(--lime);
+  color: var(--purple);
+  border-left: 2px solid var(--purple);
+}
+
+.nav a:first-child {
+  border-left: none;
+}
+
+/* hover = light lime */
+.nav a:hover {
+  background-color: var(--lime-light);
+}
+
+/* the page we are on = purple */
+.nav a.active {
+  background-color: var(--purple);
+  color: var(--lime);
+}
+
+
+/* ---------- 7. BIG LIME BOX (used on every page) ---------- */
+.box {
+  background-color: var(--lime);
+  min-height: 506px;
+}
+
+
+/* ---------- 8. BUTTON ---------- */
+.btn {
+  display: inline-block;
+  padding: 18px 26px;
+  font-size: 28px;
+  font-family: var(--font);
+  text-transform: uppercase;
+  background-color: var(--purple);
+  color: var(--lime);
+  border: 3px solid var(--purple);
+  cursor: pointer;
+}
+
+/* hover = colors are inverted */
+.btn:hover {
+  background-color: var(--lime);
+  color: var(--purple);
+}
+
+
+/* ---------- 9. HOME PAGE ---------- */
+.home-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 8% 0;
+  text-align: center;
+}
+
+.home-box p {
+  font-size: 48px;
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+
+
+/* ---------- 10. WORK PAGE ---------- */
+.work-box {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cards side by side */
+  gap: 70px;
+  padding: 35px 40px;
+}
+
+.work-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 436px;
+  background-color: var(--purple);
+  color: var(--white);
+  font-size: 90px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.work-card:hover {
+  background-color: var(--olive);
+  color: var(--lime);
+}
+
+
+/* ---------- 11. ABOUT PAGE ---------- */
+.about-box {
+  display: flex;
+}
+
+.about-left {
+  width: 27%;
+  padding: 25px 30px;
+  font-size: 34px;
+  line-height: 1.35;
+}
+
+.about-right {
+  flex: 1;
+  padding: 25px 30px;
+  background-color: var(--purple);
+  color: var(--lime);
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+
+/* ---------- 12. CONTACT PAGE ---------- */
+
+/* 12a. Banner "Enough scrolling..." */
+.contact-banner {
+  display: flex;
+  padding: 0 70px;            /* the lime borders on the left & right */
+}
+
+.contact-banner div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--purple);
+  color: var(--lime);
+  font-size: 82px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* 12b. Form section (photo in the background) */
+.contact-section {
+  padding: 108px 5.5%;
+  background: url("../images/photo.jpg") center / cover;
+}
+
+.contact-card {
+  display: flex;
+}
+
+.contact-info {
+  width: 61%;
+  padding: 100px 35px 100px 35px;
+  background-color: var(--lime);
+}
+
+.contact-info .icon {
+  font-size: 120px;
+  color: var(--black);
+  margin-bottom: 30px;
+}
+
+.contact-info h2 {
+  font-size: 52px;
+  line-height: 1.8;
+  padding-left: 22px;
+}
+
+.contact-info p {
+  font-size: 34px;
+  color: var(--black);
+  padding-left: 22px;
+}
+
+.contact-form {
+  flex: 1;
+  padding: 110px 70px 15px 35px;
+  background-color: var(--purple);
+}
+
+.contact-form h2 {
+  font-size: 70px;
+  color: var(--black);
+  margin-bottom: 40px;
+}
+
+/* first name + last name on the same line */
+.form-row {
+  display: flex;
+  gap: 60px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 45px 40px;
+  flex: 1;
+}
+
+.field label {
+  font-size: 30px;
+  color: var(--lime);
+}
+
+/* inputs = just a thick black line */
+.field input,
+.field textarea {
+  background: transparent;
+  border: none;
+  border-bottom: 6px solid var(--black);
+  padding: 10px 0;
+  font-family: var(--font);
+  font-size: 22px;
+  color: var(--white);
+  outline: none;
+  resize: none;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-bottom-color: var(--lime);
+}
+
+.contact-form .btn {
+  margin-left: 40px;
+  background-color: var(--lime);
+  color: var(--purple);
+  border-color: var(--lime);
+  padding: 18px 65px;
+}
+
+.contact-form .btn:hover {
+  background-color: var(--purple);
+  color: var(--lime);
+}
+
+
+/* ---------- 13. SCROLLING NAME BAND ---------- */
+.marquee {
+  overflow: hidden;
+  background-color: var(--white);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  /* the content is written twice, so moving by -50% loops perfectly */
+  animation: scroll 20s linear infinite;
+}
+
+.marquee-track span {
+  width: 255px;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 60px;
+}
+
+.marquee-track .purple {
+  background-color: var(--purple);
+  color: var(--lime);
+}
+
+.marquee-track .lime {
+  background-color: var(--lime);
+  color: var(--purple);
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+/* ---------- 14. FOOTER ---------- */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 120px 9%;
+  background-color: var(--lime);
+}
+
+.footer a {
+  font-size: 72px;
+  color: var(--purple);
+}
+
+.footer a:hover {
+  color: var(--black);
+}
+
+
+/* =========================================================
+   15. RESPONSIVE (tablets and phones)
+   ========================================================= */
+@media (max-width: 1200px) {
+  .home-box p        { font-size: 34px; }
+  .work-box          { gap: 30px; }
+  .work-card         { font-size: 60px; min-height: 320px; }
+  .about-left        { font-size: 26px; }
+  .contact-banner div{ font-size: 56px; }
+  .contact-info h2   { font-size: 36px; }
+  .contact-info p    { font-size: 24px; }
+}
+
+@media (max-width: 900px) {
+  .header {
+    flex-direction: column;
+    gap: 25px;
+    padding-top: 30px;
+  }
+
+  .top-bar {
+    width: 100%;
+    font-size: 16px;
+    clip-path: none;
+  }
+
+  .top-bar span:first-child { padding-left: 0; }
+
+  .container { width: 92%; }
+
+  .nav {
+    width: 100%;
+    margin: 30px 0 20px;
+  }
+
+  .nav a { font-size: 18px; }
+
+  .home-box p { font-size: 24px; }
+
+  .work-box {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per line */
+  }
+
+  /* columns go one under the other */
+  .about-box,
+  .contact-card,
+  .form-row {
+    flex-direction: column;
+  }
+
+  .form-row { gap: 0; }
+
+  .about-left,
+  .contact-info {
+    width: 100%;
+  }
+
+  .contact-banner { padding: 0 25px; }
+  .contact-banner div { font-size: 34px; }
+
+  .contact-info,
+  .contact-form {
+    padding: 40px 20px;
+  }
+
+  .field,
+  .contact-form .btn {
+    margin-left: 0;
+  }
+
+  .contact-form h2 { font-size: 48px; }
+
+  .footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 60px 5%;
+  }
+
+  .footer a { font-size: 40px; }
+}
+
+@media (max-width: 500px) {
+  .work-box {
+    grid-template-columns: 1fr; /* 1 card per line */
+  }
+
+  .nav a { font-size: 14px; }
+  .top-bar { font-size: 12px; }
+  .contact-info h2 { font-size: 22px; padding-left: 0; }
+  .contact-info p { font-size: 18px; padding-left: 0; }
+  .contact-info .icon { font-size: 70px; }
+}
