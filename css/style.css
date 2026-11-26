@@ -203,27 +203,153 @@ h1, h2 {
 
 
 /* ---------- 10. WORK PAGE ---------- */
-.work-box {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* 4 cards side by side */
-  gap: 70px;
-  padding: 35px 40px;
+
+/* one part (carousels / photos / videos) */
+.work-section {
+  margin-bottom: 60px;
 }
 
-.work-card {
+/* the purple tab with the name of the part */
+.section-title {
+  display: inline-block;
+  padding: 8px 40px;
+  font-size: 40px;
+  background-color: var(--purple);
+  color: var(--lime);
+}
+
+/* the grid of cards: as many columns of 260px as can fit */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 35px;
+  padding: 35px 40px;
+  min-height: auto;
+}
+
+/* one card */
+.work-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: none;
+  background-color: var(--purple);
+  color: var(--white);
+  font-family: var(--font);
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* hover = olive + lime text (like the maquette) */
+.work-item:hover {
+  background-color: var(--olive);
+  color: var(--lime);
+}
+
+/* the preview image or video of the card */
+.work-item img,
+.work-item video {
+  width: 100%;
+  aspect-ratio: 4 / 5;   /* every preview has the same shape */
+  object-fit: cover;     /* crops the image instead of stretching it */
+  background-color: var(--black);
+}
+
+.work-item:hover img,
+.work-item:hover video {
+  opacity: 0.8;
+}
+
+.work-title {
+  margin-top: 12px;
+  font-size: 24px;
+}
+
+/* little "4 slides" label on the carousels */
+.work-badge {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  padding: 4px 10px;
+  font-size: 18px;
+  background-color: var(--lime);
+  color: var(--purple);
+}
+
+/* round play button on the videos */
+.play-icon {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 436px;
-  background-color: var(--purple);
-  color: var(--white);
-  font-size: 90px;
-  line-height: 1.55;
-  text-align: center;
+  font-size: 32px;
+  background-color: var(--lime);
+  color: var(--purple);
 }
 
-.work-card:hover {
-  background-color: var(--olive);
+
+/* ---------- 10b. LIGHTBOX (big window when a work is clicked) ---------- */
+.lightbox {
+  display: none;               /* hidden until we add the class "open" */
+  position: fixed;
+  inset: 0;                    /* covers the whole screen */
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-content img,
+.lightbox-content video {
+  display: block;
+  max-width: 85vw;
+  max-height: 85vh;
+  border: 6px solid var(--lime);
+}
+
+.lightbox-close,
+.lightbox-arrow {
+  border: none;
+  cursor: pointer;
+  background-color: var(--lime);
+  color: var(--purple);
+  font-size: 28px;
+  width: 60px;
+  height: 60px;
+}
+
+.lightbox-close:hover,
+.lightbox-arrow:hover {
+  background-color: var(--purple);
+  color: var(--lime);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
   color: var(--lime);
 }
 
@@ -427,8 +553,6 @@ h1, h2 {
    ========================================================= */
 @media (max-width: 1200px) {
   .home-box p        { font-size: 34px; }
-  .work-box          { gap: 30px; }
-  .work-card         { font-size: 60px; min-height: 320px; }
   .about-left        { font-size: 26px; }
   .contact-banner div{ font-size: 56px; }
   .contact-info h2   { font-size: 36px; }
@@ -461,9 +585,23 @@ h1, h2 {
 
   .home-box p { font-size: 24px; }
 
-  .work-box {
-    grid-template-columns: repeat(2, 1fr); /* 2 cards per line */
+  .work-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    padding: 20px;
   }
+
+  .section-title { font-size: 30px; }
+  .work-title { font-size: 18px; }
+
+  /* lightbox arrows go to the bottom of the screen */
+  .lightbox-arrow {
+    position: absolute;
+    bottom: 20px;
+  }
+  #prev-btn { left: 20px; }
+  #next-btn { right: 20px; }
+  .lightbox-counter { bottom: 30px; }
 
   /* columns go one under the other */
   .about-box,
@@ -505,10 +643,6 @@ h1, h2 {
 }
 
 @media (max-width: 500px) {
-  .work-box {
-    grid-template-columns: 1fr; /* 1 card per line */
-  }
-
   .nav a { font-size: 14px; }
   .top-bar { font-size: 12px; }
   .contact-info h2 { font-size: 22px; padding-left: 0; }

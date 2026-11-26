@@ -31,15 +31,136 @@
       <a href="contact.html">Contact</a>
     </nav>
 
-    <!-- ===== CONTENT: 4 project cards =====
-         Replace "#" with the link to each project (YouTube, Behance, ...) -->
-    <section class="box work-box">
-      <a href="#" class="work-card">W<br>OR<br>K1</a>
-      <a href="#" class="work-card">WO<br>RK<br>2</a>
-      <a href="#" class="work-card">W<br>OR<br>K3</a>
-      <a href="#" class="work-card">W<br>OR<br>K4</a>
+    <!--
+      HOW TO ADD A NEW WORK:
+      1. Put the file in the right folder: work/carousels, work/photos or work/videos
+      2. Copy one card below and change the file path and the title.
+      Clicking a card calls a function from js/work.js:
+        openCarousel([...])  -> shows several slides with arrows
+        openImage('...')     -> shows one image
+        openVideo('...')     -> plays a video
+    -->
+
+    <!-- ===== PART 1: CAROUSELS ===== -->
+    <section class="work-section">
+      <h2 class="section-title">Carousels</h2>
+      <div class="box work-grid">
+
+        <button class="work-item" onclick="openCarousel([
+          'work/carousels/ucl/01.jpg',
+          'work/carousels/ucl/02.jpg',
+          'work/carousels/ucl/03.jpg',
+          'work/carousels/ucl/04.jpg'
+        ])">
+          <img src="work/carousels/ucl/01.jpg" alt="UCL carousel" loading="lazy">
+          <span class="work-title">UCL – 15 ans de gloire</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> 4 slides</span>
+        </button>
+
+        <button class="work-item" onclick="openCarousel([
+          'work/carousels/food-uk/01.jpg',
+          'work/carousels/food-uk/02.jpg',
+          'work/carousels/food-uk/03.jpg',
+          'work/carousels/food-uk/04.jpg'
+        ])">
+          <img src="work/carousels/food-uk/01.jpg" alt="Food UK carousel" loading="lazy">
+          <span class="work-title">Food UK – The food brief</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> 4 slides</span>
+        </button>
+
+        <button class="work-item" onclick="openCarousel([
+          'work/carousels/itz/01.png',
+          'work/carousels/itz/02.png',
+          'work/carousels/itz/03.png',
+          'work/carousels/itz/04.png',
+          'work/carousels/itz/05.png',
+          'work/carousels/itz/06.png',
+          'work/carousels/itz/07.png',
+          'work/carousels/itz/08.png',
+          'work/carousels/itz/09.png'
+        ])">
+          <img src="work/carousels/itz/01.png" alt="ITZ carousel" loading="lazy">
+          <span class="work-title">ITZ – Motivation series</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> 9 slides</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ===== PART 2: PHOTOS ===== -->
+    <section class="work-section">
+      <h2 class="section-title">Photos</h2>
+      <div class="box work-grid">
+
+        <button class="work-item" onclick="openImage('work/photos/maillot-bouknadel.png')">
+          <img src="work/photos/maillot-bouknadel.png" alt="" loading="lazy">
+          <span class="work-title">Maillot Bouknadel</span>
+        </button>
+
+        <button class="work-item" onclick="openImage('work/photos/miniature-bilal-germany.png')">
+          <img src="work/photos/miniature-bilal-germany.png" alt="" loading="lazy">
+          <span class="work-title">Miniature reel – Bilal Germany</span>
+        </button>
+
+        <button class="work-item" onclick="openImage('work/photos/tshirt-berserk-1.jpg')">
+          <img src="work/photos/tshirt-berserk-1.jpg" alt="" loading="lazy">
+          <span class="work-title">T-shirt Berserk</span>
+        </button>
+
+        <button class="work-item" onclick="openImage('work/photos/tshirt-berserk-2.jpg')">
+          <img src="work/photos/tshirt-berserk-2.jpg" alt="" loading="lazy">
+          <span class="work-title">T-shirt Berserk 2</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ===== PART 3: VIDEOS ===== -->
+    <section class="work-section">
+      <h2 class="section-title">Videos</h2>
+      <div class="box work-grid">
+
+        <!-- "#t=1" shows the frame at 1 second as a preview -->
+        <button class="work-item" onclick="openVideo('work/videos/3-erreurs-instagram.mp4')">
+          <video src="work/videos/3-erreurs-instagram.mp4#t=1" muted preload="metadata"></video>
+          <span class="play-icon"><i class="fa-solid fa-play"></i></span>
+          <span class="work-title">3 erreurs sur Instagram</span>
+        </button>
+
+        <button class="work-item" onclick="openVideo('work/videos/linx.mp4')">
+          <video src="work/videos/linx.mp4#t=1" muted preload="metadata"></video>
+          <span class="play-icon"><i class="fa-solid fa-play"></i></span>
+          <span class="work-title">LINX</span>
+        </button>
+
+        <button class="work-item" onclick="openVideo('work/videos/studio-seomaniak.mp4')">
+          <video src="work/videos/studio-seomaniak.mp4#t=1" muted preload="metadata"></video>
+          <span class="play-icon"><i class="fa-solid fa-play"></i></span>
+          <span class="work-title">Studio SeomaniaK</span>
+        </button>
+
+      </div>
     </section>
   </main>
+
+  <!-- ===== LIGHTBOX (the window that opens when you click a work) ===== -->
+  <div id="lightbox" class="lightbox" onclick="closeOnBackground(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <button id="prev-btn" class="lightbox-arrow" onclick="changeSlide(-1)" aria-label="Previous">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div id="lightbox-content" class="lightbox-content"></div>
+
+    <button id="next-btn" class="lightbox-arrow" onclick="changeSlide(1)" aria-label="Next">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <p id="lightbox-counter" class="lightbox-counter"></p>
+  </div>
 
   <!-- ===== SCROLLING NAME BAND ===== -->
   <div class="marquee">
@@ -64,5 +185,6 @@
     <a href="tel:+33000000000" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
   </footer>
 
+  <script src="js/work.js"></script>
 </body>
 </html>
