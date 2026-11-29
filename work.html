@@ -43,7 +43,7 @@
 
     <!-- ===== PART 1: CAROUSELS ===== -->
     <section class="work-section">
-      <h2 class="section-title">Carousels</h2>
+      <h2 class="section-title">Carrousels</h2>
       <div class="box work-grid">
 
         <button class="work-item" onclick="openCarousel([
@@ -52,7 +52,7 @@
           'work/carousels/ucl/03.jpg',
           'work/carousels/ucl/04.jpg'
         ])">
-          <img src="work/carousels/ucl/01.jpg" alt="UCL carousel" loading="lazy">
+          <img src="work/carousels/ucl/01.jpg" alt="UCL carrousel" loading="lazy">
           <span class="work-title">UCL – 15 ans de gloire</span>
           <span class="work-badge"><i class="fa-solid fa-clone"></i> 4 slides</span>
         </button>
@@ -63,25 +63,9 @@
           'work/carousels/food-uk/03.jpg',
           'work/carousels/food-uk/04.jpg'
         ])">
-          <img src="work/carousels/food-uk/01.jpg" alt="Food UK carousel" loading="lazy">
+          <img src="work/carousels/food-uk/01.jpg" alt="Food UK carrousel" loading="lazy">
           <span class="work-title">Food UK – The food brief</span>
           <span class="work-badge"><i class="fa-solid fa-clone"></i> 4 slides</span>
-        </button>
-
-        <button class="work-item" onclick="openCarousel([
-          'work/carousels/itz/01.png',
-          'work/carousels/itz/02.png',
-          'work/carousels/itz/03.png',
-          'work/carousels/itz/04.png',
-          'work/carousels/itz/05.png',
-          'work/carousels/itz/06.png',
-          'work/carousels/itz/07.png',
-          'work/carousels/itz/08.png',
-          'work/carousels/itz/09.png'
-        ])">
-          <img src="work/carousels/itz/01.png" alt="ITZ carousel" loading="lazy">
-          <span class="work-title">ITZ – Motivation series</span>
-          <span class="work-badge"><i class="fa-solid fa-clone"></i> 9 slides</span>
         </button>
 
       </div>
@@ -91,6 +75,23 @@
     <section class="work-section">
       <h2 class="section-title">Photos</h2>
       <div class="box work-grid">
+
+        <!-- a series of 9 posters, shown in a slider -->
+        <button class="work-item" onclick="openCarousel([
+          'work/photos/itz/01.png',
+          'work/photos/itz/02.png',
+          'work/photos/itz/03.png',
+          'work/photos/itz/04.png',
+          'work/photos/itz/05.png',
+          'work/photos/itz/06.png',
+          'work/photos/itz/07.png',
+          'work/photos/itz/08.png',
+          'work/photos/itz/09.png'
+        ])">
+          <img src="work/photos/itz/01.png" alt="ITZ motivation series" loading="lazy">
+          <span class="work-title">ITZ – Motivation series</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> 9 photos</span>
+        </button>
 
         <button class="work-item" onclick="openImage('work/photos/maillot-bouknadel.png')">
           <img src="work/photos/maillot-bouknadel.png" alt="" loading="lazy">
@@ -102,14 +103,34 @@
           <span class="work-title">Miniature reel – Bilal Germany</span>
         </button>
 
-        <button class="work-item" onclick="openImage('work/photos/tshirt-berserk-1.jpg')">
-          <img src="work/photos/tshirt-berserk-1.jpg" alt="" loading="lazy">
+        <!-- front + back of the same t-shirt, shown in one slider -->
+        <button class="work-item" onclick="openCarousel([
+          'work/photos/tshirt-berserk-2.jpg',
+          'work/photos/tshirt-berserk-1.jpg'
+        ])">
+          <img src="work/photos/tshirt-berserk-2.jpg" alt="T-shirt Berserk" loading="lazy">
           <span class="work-title">T-shirt Berserk</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> Front / Back</span>
         </button>
 
-        <button class="work-item" onclick="openImage('work/photos/tshirt-berserk-2.jpg')">
-          <img src="work/photos/tshirt-berserk-2.jpg" alt="" loading="lazy">
-          <span class="work-title">T-shirt Berserk 2</span>
+        <!-- front + back of the hoodie, shown in one slider -->
+        <button class="work-item" onclick="openCarousel([
+          'work/photos/hoodie-berserk-front.jpg',
+          'work/photos/hoodie-berserk-back.jpg'
+        ])">
+          <img src="work/photos/hoodie-berserk-front.jpg" alt="Hoodie Berserk" loading="lazy">
+          <span class="work-title">Hoodie Berserk</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> Front / Back</span>
+        </button>
+
+        <!-- business card: recto + verso, shown in one slider -->
+        <button class="work-item" onclick="openCarousel([
+          'work/photos/carte-visite-recto.jpg',
+          'work/photos/carte-visite-verso.jpg'
+        ])">
+          <img src="work/photos/carte-visite-recto.jpg" alt="Carte de visite GetFit" loading="lazy">
+          <span class="work-title">Carte de visite – GetFit DarkyStore</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> Recto / Verso</span>
         </button>
 
       </div>
@@ -137,6 +158,18 @@
           <video src="work/videos/studio-seomaniak.mp4#t=1" muted preload="metadata"></video>
           <span class="play-icon"><i class="fa-solid fa-play"></i></span>
           <span class="work-title">Studio SeomaniaK</span>
+        </button>
+
+        <button class="work-item" onclick="openVideo('work/videos/strava-running.mov')">
+          <video src="work/videos/strava-running.mov#t=1" muted preload="metadata"></video>
+          <span class="play-icon"><i class="fa-solid fa-play"></i></span>
+          <span class="work-title">Strava Running</span>
+        </button>
+
+        <button class="work-item" onclick="openVideo('work/videos/snack-marrakech.mp4')">
+          <video src="work/videos/snack-marrakech.mp4#t=1" muted preload="metadata"></video>
+          <span class="play-icon"><i class="fa-solid fa-play"></i></span>
+          <span class="work-title">Snack Marrakech</span>
         </button>
 
       </div>
@@ -178,11 +211,11 @@
 
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
-    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/youness_rahhouti/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://www.linkedin.com/in/youness-rahhouti-272729452/" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="https://www.facebook.com/younessrahhouti" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
     <a href="mailto:rahhoutiyouness@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-    <a href="tel:+33000000000" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
+    <a href="tel:+33610517768" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
   </footer>
 
   <script src="js/work.js"></script>
