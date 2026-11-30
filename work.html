@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Youness Rahhouti | Work</title>
+  <title data-i18n="title.work">Youness Rahhouti | Work</title>
   <link rel="icon" href="images/favicon.png">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Squada+One&display=swap">
@@ -16,19 +16,25 @@
   <header class="header">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Youness Rahhouti logo"></a>
     <div class="top-bar">
-      <span>Video editor &amp; graphic designer</span>
-      <span>21 years old</span>
+      <span data-i18n="topbar.job">Video editor &amp; graphic designer</span>
+      <span data-i18n="topbar.age">21 years old</span>
       <span class="mini-logo"><img src="images/logo-purple.png" alt=""></span>
+    </div>
+
+    <!-- Language buttons (the translations are in js/lang.js) -->
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
     </div>
   </header>
 
   <main class="container">
     <!-- ===== MENU ===== -->
     <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="work.html" class="active">Work</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="work.html" class="active" data-i18n="nav.work">Work</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <!--
@@ -54,7 +60,7 @@
         ])">
           <img src="work/carousels/ucl/01.jpg" alt="UCL carrousel" loading="lazy">
           <span class="work-title">UCL – 15 ans de gloire</span>
-          <span class="work-badge"><i class="fa-solid fa-clone"></i> 4 slides</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> <span data-i18n="work.slides4">4 slides</span></span>
         </button>
 
         <button class="work-item" onclick="openCarousel([
@@ -65,7 +71,7 @@
         ])">
           <img src="work/carousels/food-uk/01.jpg" alt="Food UK carrousel" loading="lazy">
           <span class="work-title">Food UK – The food brief</span>
-          <span class="work-badge"><i class="fa-solid fa-clone"></i> 4 slides</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> <span data-i18n="work.slides4">4 slides</span></span>
         </button>
 
       </div>
@@ -89,13 +95,13 @@
           'work/photos/itz/09.png'
         ])">
           <img src="work/photos/itz/01.png" alt="ITZ motivation series" loading="lazy">
-          <span class="work-title">ITZ – Motivation series</span>
+          <span class="work-title" data-i18n="work.itz">ITZ – Motivation series</span>
           <span class="work-badge"><i class="fa-solid fa-clone"></i> 9 photos</span>
         </button>
 
         <button class="work-item" onclick="openImage('work/photos/maillot-bouknadel.png')">
           <img src="work/photos/maillot-bouknadel.png" alt="" loading="lazy">
-          <span class="work-title">Maillot Bouknadel</span>
+          <span class="work-title" data-i18n="work.jersey">Bouknadel jersey</span>
         </button>
 
         <button class="work-item" onclick="openImage('work/photos/miniature-bilal-germany.png')">
@@ -110,7 +116,7 @@
         ])">
           <img src="work/photos/tshirt-berserk-2.jpg" alt="T-shirt Berserk" loading="lazy">
           <span class="work-title">T-shirt Berserk</span>
-          <span class="work-badge"><i class="fa-solid fa-clone"></i> Front / Back</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> <span data-i18n="work.frontBack">Front / Back</span></span>
         </button>
 
         <!-- front + back of the hoodie, shown in one slider -->
@@ -119,8 +125,8 @@
           'work/photos/hoodie-berserk-back.jpg'
         ])">
           <img src="work/photos/hoodie-berserk-front.jpg" alt="Hoodie Berserk" loading="lazy">
-          <span class="work-title">Hoodie Berserk</span>
-          <span class="work-badge"><i class="fa-solid fa-clone"></i> Front / Back</span>
+          <span class="work-title" data-i18n="work.hoodie">Hoodie Berserk</span>
+          <span class="work-badge"><i class="fa-solid fa-clone"></i> <span data-i18n="work.frontBack">Front / Back</span></span>
         </button>
 
         <!-- business card: recto + verso, shown in one slider -->
@@ -129,7 +135,7 @@
           'work/photos/carte-visite-verso.jpg'
         ])">
           <img src="work/photos/carte-visite-recto.jpg" alt="Carte de visite GetFit" loading="lazy">
-          <span class="work-title">Carte de visite – GetFit DarkyStore</span>
+          <span class="work-title" data-i18n="work.card">Business card – GetFit DarkyStore</span>
           <span class="work-badge"><i class="fa-solid fa-clone"></i> Recto / Verso</span>
         </button>
 
@@ -138,7 +144,7 @@
 
     <!-- ===== PART 3: VIDEOS ===== -->
     <section class="work-section">
-      <h2 class="section-title">Videos</h2>
+      <h2 class="section-title" data-i18n="work.videos">Videos</h2>
       <div class="box work-grid">
 
         <!-- "#t=1" shows the frame at 1 second as a preview -->
@@ -217,6 +223,8 @@
     <a href="mailto:rahhoutiyouness@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
     <a href="tel:+33610517768" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
   </footer>
+
+  <script src="js/lang.js"></script>
 
   <script src="js/work.js"></script>
 </body>

@@ -121,6 +121,38 @@ h1, h2 {
 }
 
 
+/* Language buttons EN / FR, next to the top bar */
+.top-bar {
+  margin-left: auto;          /* pushes the top bar (and the buttons) to the right */
+}
+
+.lang-switch {
+  display: flex;
+  height: 50px;
+  margin-left: 12px;
+}
+
+.lang-btn {
+  width: 55px;
+  border: 2px solid var(--lime);
+  font-family: var(--font);
+  font-size: 22px;
+  background-color: var(--lime);
+  color: var(--purple);
+  cursor: pointer;
+}
+
+.lang-btn:hover {
+  background-color: var(--lime-light);
+}
+
+/* the language currently used = purple */
+.lang-btn.active {
+  background-color: var(--purple);
+  color: var(--lime);
+}
+
+
 /* ---------- 5. MAIN CONTAINER ---------- */
 .container {
   width: 83%;
@@ -642,6 +674,12 @@ h1, h2 {
     width: 100%;
     font-size: 16px;
     clip-path: none;
+  }
+
+  /* language buttons go under the top bar */
+  .lang-switch {
+    margin-left: 0;
+    height: 40px;
   }
 
   /* no diagonal cut on small screens, so less padding is needed */

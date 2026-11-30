@@ -1,6 +1,7 @@
 /* =========================================================
    CONTACT PAGE - sends the form with Web3Forms
    without leaving the page, then shows a notification.
+   t("...") gives a text in the chosen language (see js/lang.js).
    ========================================================= */
 
 const form = document.getElementById("contact-form");
@@ -46,7 +47,7 @@ form.addEventListener("submit", function (event) {
 
   // 2. Show that something is happening
   submitBtn.disabled = true;
-  submitBtn.textContent = "Sending...";
+  submitBtn.textContent = t("contact.sending");
 
   // 3. Send all the fields of the form to Web3Forms
   fetch(form.action, {
@@ -59,20 +60,20 @@ form.addEventListener("submit", function (event) {
     .then(function (data) {
       if (data.success) {
         // It worked: notification + empty the form
-        showNotification("Message sent! I'll get back to you soon.", "success");
+        showNotification(t("contact.success"), "success");
         form.reset();
       } else {
         // Web3Forms answered, but refused (wrong key, spam...)
-        showNotification("Oops, something went wrong: " + data.message, "error");
+        showNotification(t("contact.error") + data.message, "error");
       }
     })
     .catch(function () {
       // No internet or the service is down
-      showNotification("The message could not be sent. Please email me directly.", "error");
+      showNotification(t("contact.offline"), "error");
     })
     .finally(function () {
       // 4. Put the button back to normal
       submitBtn.disabled = false;
-      submitBtn.textContent = "Submit";
+      submitBtn.textContent = t("contact.submit");
     });
 });

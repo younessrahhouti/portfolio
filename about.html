@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Youness Rahhouti | About</title>
+  <title data-i18n="title.about">Youness Rahhouti | About</title>
   <link rel="icon" href="images/favicon.png">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Squada+One&display=swap">
@@ -16,45 +16,51 @@
   <header class="header">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Youness Rahhouti logo"></a>
     <div class="top-bar">
-      <span>Video editor &amp; graphic designer</span>
-      <span>21 years old</span>
+      <span data-i18n="topbar.job">Video editor &amp; graphic designer</span>
+      <span data-i18n="topbar.age">21 years old</span>
       <span class="mini-logo"><img src="images/logo-purple.png" alt=""></span>
+    </div>
+
+    <!-- Language buttons (the translations are in js/lang.js) -->
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
     </div>
   </header>
 
   <main class="container">
     <!-- ===== MENU ===== -->
     <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="work.html">Work</a>
-      <a href="about.html" class="active">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="work.html" data-i18n="nav.work">Work</a>
+      <a href="about.html" class="active" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <!-- ===== CONTENT: 2 columns ===== -->
     <section class="box about-box">
-      <h1 class="about-left">
+      <h1 class="about-left" data-i18n="about.title">
         Youness Rahhouti is a passionate video editor and graphic designer
         specializing in visual storytelling, creative video editing,
         motion graphics, and digital design.
       </h1>
 
       <div class="about-right">
-        <p>I'm a 21-year-old Moroccan creative currently based in France, pursuing my studies in
+        <p data-i18n="about.p1">I'm a 21-year-old Moroccan creative currently based in France, pursuing my studies in
           Multimedia and Internet Technologies (BUT MMI).</p>
-        <p>My passion for visual creativity began with video editing, where I discovered the
+        <p data-i18n="about.p2">My passion for visual creativity began with video editing, where I discovered the
           power of transforming simple footage into engaging stories. Over time, I expanded my
           skills into graphic design, combining creativity, storytelling, and technical expertise
           to produce impactful digital content.</p>
-        <p>Throughout my journey, I've worked on various personal, academic, and professional
+        <p data-i18n="about.p3">Throughout my journey, I've worked on various personal, academic, and professional
           projects, including promotional videos, social media content, visual identities, and
           digital communication campaigns.</p>
-        <p>I've gained practical experience through my internship at Seomaniak, where I
+        <p data-i18n="about.p4">I've gained practical experience through my internship at Seomaniak, where I
           contributed to video editing, web design, and visual content creation. I've also
           collaborated on communication projects such as Union Cycliste Le Puy-en-Velay
           (UCPV), contributing to promotional video production, graphic design, and social media
           communication.</p>
-        <p>Today, I'm continuously developing my creative skills, exploring new editing
+        <p data-i18n="about.p5">Today, I'm continuously developing my creative skills, exploring new editing
           techniques and design trends, and looking for opportunities to collaborate on
           exciting projects.</p>
       </div>
@@ -83,6 +89,8 @@
     <a href="mailto:rahhoutiyouness@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
     <a href="tel:+33610517768" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
   </footer>
+
+  <script src="js/lang.js"></script>
 
 </body>
 </html>

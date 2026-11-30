@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Youness Rahhouti | Contact</title>
+  <title data-i18n="title.contact">Youness Rahhouti | Contact</title>
   <link rel="icon" href="images/favicon.png">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Squada+One&display=swap">
@@ -16,25 +16,31 @@
   <header class="header">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Youness Rahhouti logo"></a>
     <div class="top-bar">
-      <span>Video editor &amp; graphic designer</span>
-      <span>21 years old</span>
+      <span data-i18n="topbar.job">Video editor &amp; graphic designer</span>
+      <span data-i18n="topbar.age">21 years old</span>
       <span class="mini-logo"><img src="images/logo-purple.png" alt=""></span>
+    </div>
+
+    <!-- Language buttons (the translations are in js/lang.js) -->
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
     </div>
   </header>
 
   <main class="container">
     <!-- ===== MENU ===== -->
     <nav class="nav">
-      <a href="index.html">Home</a>
-      <a href="work.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="contact.html" class="active">Contact</a>
+      <a href="index.html" data-i18n="nav.home">Home</a>
+      <a href="work.html" data-i18n="nav.work">Work</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" class="active" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <!-- ===== BANNER ===== -->
     <section class="box contact-banner">
       <div>
-        <h1>Enough scrolling.<br>Let's make something<br>amazing together.</h1>
+        <h1 data-i18n="contact.banner">Enough scrolling.<br>Let's make something<br>amazing together.</h1>
       </div>
     </section>
   </main>
@@ -46,20 +52,20 @@
       <!-- Left: email info -->
       <div class="contact-info">
         <i class="fa-regular fa-envelope icon"></i>
-        <h2>
+        <h2 data-i18n="contact.info">
           For creative collaborations,<br>
           freelance projects,<br>
           or just to say hello,<br>
           reach out at:<br>
           <a href="mailto:rahhoutiyouness@gmail.com">rahhoutiyouness@gmail.com</a>
         </h2>
-        <p>Or drop me a message using the form below.</p>
+        <p data-i18n="contact.drop">Or drop me a message using the form below.</p>
       </div>
 
       <!-- Right: the form
            The message is sent to Web3Forms, which emails it to rahhoutiyouness@gmail.com -->
       <form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <h2>Contact</h2>
+        <h2 data-i18n="contact.formTitle">Contact</h2>
 
         <!-- ===== Web3Forms settings (hidden, the visitor does not see them) ===== -->
         <!-- Web3Forms access key (linked to rahhoutiyouness@gmail.com) -->
@@ -72,26 +78,26 @@
 
         <div class="form-row">
           <div class="field">
-            <label for="first-name">First name</label>
+            <label for="first-name" data-i18n="contact.firstName">First name</label>
             <input type="text" id="first-name" name="first_name">
           </div>
           <div class="field">
-            <label for="last-name">Last name</label>
+            <label for="last-name" data-i18n="contact.lastName">Last name</label>
             <input type="text" id="last-name" name="last_name">
           </div>
         </div>
 
         <div class="field">
-          <label for="email">Email *</label>
+          <label for="email" data-i18n="contact.email">Email *</label>
           <input type="email" id="email" name="email" required>
         </div>
 
         <div class="field">
-          <label for="message">Write a message *</label>
+          <label for="message" data-i18n="contact.message">Write a message *</label>
           <textarea id="message" name="message" rows="1" required></textarea>
         </div>
 
-        <button type="submit" id="submit-btn" class="btn">Submit</button>
+        <button type="submit" id="submit-btn" class="btn" data-i18n="contact.submit">Submit</button>
       </form>
 
     </div>
@@ -125,6 +131,8 @@
     <a href="mailto:rahhoutiyouness@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
     <a href="tel:+33610517768" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
   </footer>
+
+  <script src="js/lang.js"></script>
 
   <script src="js/contact.js"></script>
 </body>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Youness Rahhouti | Home</title>
+  <title data-i18n="title.home">Youness Rahhouti | Home</title>
   <link rel="icon" href="images/favicon.png">
 
   <!-- Backup font (used if Kooperativ is not installed) -->
@@ -19,29 +19,35 @@
   <header class="header">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Youness Rahhouti logo"></a>
     <div class="top-bar">
-      <span>Video editor &amp; graphic designer</span>
-      <span>21 years old</span>
+      <span data-i18n="topbar.job">Video editor &amp; graphic designer</span>
+      <span data-i18n="topbar.age">21 years old</span>
       <span class="mini-logo"><img src="images/logo-purple.png" alt=""></span>
+    </div>
+
+    <!-- Language buttons (the translations are in js/lang.js) -->
+    <div class="lang-switch">
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
     </div>
   </header>
 
   <main class="container">
     <!-- ===== MENU ===== -->
     <nav class="nav">
-      <a href="index.html" class="active">Home</a>
-      <a href="work.html">Work</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html" class="active" data-i18n="nav.home">Home</a>
+      <a href="work.html" data-i18n="nav.work">Work</a>
+      <a href="about.html" data-i18n="nav.about">About</a>
+      <a href="contact.html" data-i18n="nav.contact">Contact</a>
     </nav>
 
     <!-- ===== CONTENT ===== -->
     <section class="box home-box">
-      <p>
+      <p data-i18n="home.intro">
         Youness Rahhouti is a creative video editor and graphic designer
         who brings stories to life through powerful visuals, dynamic editing,
         and thoughtful design. He turns ideas into captivating visual experiences.
       </p>
-      <a href="about.html" class="btn">Learn more</a>
+      <a href="about.html" class="btn" data-i18n="home.button">Learn more</a>
     </section>
   </main>
 
@@ -67,6 +73,8 @@
     <a href="mailto:rahhoutiyouness@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
     <a href="tel:+33610517768" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
   </footer>
+
+  <script src="js/lang.js"></script>
 
 </body>
 </html>
